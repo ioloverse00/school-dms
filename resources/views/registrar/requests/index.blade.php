@@ -16,7 +16,6 @@
                 <input type="hidden" name="archived" value="1">
                 @endif
                 <input type="hidden" name="q" value="{{ $search }}">
-                @if(!$showArchived)
                 <select aria-label="Filter by request status" name="status" onchange="this.form.submit()"
                     class="form-select-custom spark-field px-4 py-2 text-sm border-gray-300 rounded-lg dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
                     <option value="">All</option>
@@ -24,7 +23,6 @@
                     <option value="{{ $value }}" @selected($status === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                @endif
                 <select aria-label="Filter by document type" name="document_type_id" onchange="this.form.submit()" class="form-select-custom spark-field px-4 py-2 text-sm border-gray-300 rounded-lg">
                     <option value="">All document types</option>
                     @foreach($documentTypes as $type)

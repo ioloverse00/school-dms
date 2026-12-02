@@ -4,7 +4,7 @@
 </div>
 <div class="portal-metrics">
     @foreach([
-        ['Active requests', $totalRequests, 'Excludes completed and archived records', null, null],
+        ['Active requests', $totalRequests, 'Excludes completed, rejected and archived records', null, null],
         ['Pending review', $pendingRequests, 'Awaiting verification', '#d2a654', 'pending_review'],
         ['In processing', $processingRequests, 'Currently being prepared', '#6786b1', 'processing'],
         ['Ready for release', $readyRequests, 'Awaiting student collection', '#548d70', 'ready_for_release'],
@@ -21,7 +21,7 @@
                 <tr><td><div class="portal-person">{{ $req->user->name }}</div><div class="portal-table-sub">{{ $req->request_id }} · {{ $categoryLabels[$req->student_category] ?? ucfirst($req->student_category) }}</div></td><td>{{ $req->documentType->name }}<div class="portal-table-sub">{{ $req->copies }} {{ Str::plural('copy', $req->copies) }}</div></td><td><strong>{{ $req->priority_score }}</strong><div class="portal-table-sub">{{ \App\Support\RequestUrgency::label($req->urgency) }}</div></td><td><span class="portal-status portal-status-{{ $req->status }}">{{ \App\Support\RequestStatus::LABELS[$req->status] ?? $req->status }}</span></td><td><a class="portal-table-view" href="{{ route($staffPrefix . '.requests.show', $req->id) }}" aria-label="View request {{ $req->request_id }}" title="View request {{ $req->request_id }}"><i class="bi bi-eye-fill" aria-hidden="true"></i></a></td></tr>
             @empty<tr><td colspan="5" class="portal-empty">No active requests in the queue. New submissions will appear here.</td></tr>@endforelse
         </tbody></table></div>
-        <div class="card-footer portal-card-footer"><span>Unarchived pending, processing and ready requests</span><a class="portal-inline-link" href="{{ route($staffPrefix . '.requests.index') }}">View all →</a></div>
+        <div class="card-footer portal-card-footer"><span>Unarchived pending and processing requests</span><a class="portal-inline-link" href="{{ route($staffPrefix . '.requests.index') }}">View all →</a></div>
     </section>
     <section class="card portal-card" aria-labelledby="glance-heading"><div class="card-header portal-card-header"><h2 id="glance-heading">At a glance</h2></div><div class="card-body portal-card-body">
         <div class="portal-guidance"><h3>Completed requests <span style="float:right">{{ number_format($completedRequests) }}</span></h3><p>All-time completed records, including archived requests.</p></div>

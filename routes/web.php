@@ -45,6 +45,7 @@ Route::middleware('auth')->get('/dashboard', function () {
 // Student routes
 Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+    Route::post('/requests/{id}/feedback', \App\Http\Controllers\Student\RequestFeedbackController::class)->name('requests.feedback');
     Route::resource('requests', DocumentRequestController::class);
 });
 

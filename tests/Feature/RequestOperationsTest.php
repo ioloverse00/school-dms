@@ -47,6 +47,7 @@ class RequestOperationsTest extends TestCase
         $new = $this->request(['priority_score' => 8]);
         $this->request(['status' => 'completed', 'priority_score' => 999]);
         $this->request(['status' => 'rejected', 'priority_score' => 998]);
+        $this->request(['status' => 'ready_for_release', 'priority_score' => 1000]);
         $this->request(['status' => 'pending_verification', 'priority_score' => 997, 'archived_at' => now()]);
         $this->request(['status' => 'completed', 'priority_score' => 996, 'archived_at' => now()]);
 
@@ -255,22 +256,28 @@ class RequestOperationsTest extends TestCase
     }
 
     #[DataProvider('staffRoles')]
-    public function test_completed_requests_are_in_archive_and_archive_ignores_status_filter(string $role): void
+    public function test_archive_status_filter_applies_to_listing_and_export(string $role): void
     {
         $this->staff($role);
         $completed = $this->request(['status' => 'completed']);
+        $rejected = $this->request(['status' => 'rejected']);
         $archived = $this->request(['status' => 'processing', 'archived_at' => now()]);
         $active = $this->request(['status' => 'processing']);
         $this->get(route($role . '.requests.index'))->assertOk()
             ->assertViewHas('requests', fn ($rows) => $rows->modelKeys() === [$active->id])
             ->assertDontSee('<option value="completed"', false);
-        $this->get(route($role . '.requests.index', ['archived' => 1, 'status' => 'rejected']))->assertOk()
-            ->assertViewHas('requests', fn ($rows) => $rows->total() === 2 && $rows->contains('id', $completed->id) && $rows->contains('id', $archived->id))
-            ->assertDontSee('name="status"', false);
-        $csv = $this->get(route($role . '.requests.export', ['archived' => 1, 'status' => 'rejected']))->assertOk()->streamedContent();
+        $this->get(route($role . '.requests.index', ['archived' => 1, 'status' => 'completed']))->assertOk()
+            ->assertViewHas('requests', fn ($rows) => $rows->modelKeys() === [$completed->id])
+            ->assertSee('name="status"', false);
+        $csv = $this->get(route($role . '.requests.export', ['archived' => 1, 'status' => 'completed']))->assertOk()->streamedContent();
         $this->assertStringContainsString($completed->request_id, $csv);
-        $this->assertStringContainsString($archived->request_id, $csv);
+        $this->assertStringNotContainsString($archived->request_id, $csv);
         $this->assertStringNotContainsString($active->request_id, $csv);
+        $this->get(route($role . '.requests.index', ['archived' => 1, 'status' => 'rejected']))->assertOk()
+            ->assertViewHas('requests', fn ($rows) => $rows->modelKeys() === [$rejected->id]);
+        $csv = $this->get(route($role . '.requests.export', ['archived' => 1, 'status' => 'rejected']))->assertOk()->streamedContent();
+        $this->assertStringContainsString($rejected->request_id, $csv);
+        $this->assertStringNotContainsString($completed->request_id, $csv);
     }
 
     private function staff(string $role): User

@@ -14,6 +14,7 @@ class DocumentStatusEmail extends Model
     {
         $data = $this->snapshot;
         $request = new DocumentRequest();
+        $request->id = $this->document_request_id;
         $request->forceFill(collect($data)->only(['request_id', 'purpose', 'status', 'remarks'])->all());
         $request->setRelation('user', new User(['name' => $data['student_name']]));
         $request->setRelation('documentType', new DocumentType(['name' => $data['document_name']]));

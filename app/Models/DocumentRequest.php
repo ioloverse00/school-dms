@@ -26,6 +26,11 @@ class DocumentRequest extends Model
         'archived_at' => 'datetime',
     ];
 
+    public function feedback()
+    {
+        return $this->hasOne(DocumentRequestFeedback::class);
+    }
+
     public function events()
     {
         return $this->hasMany(DocumentRequestEvent::class);

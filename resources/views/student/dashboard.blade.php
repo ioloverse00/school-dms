@@ -24,4 +24,5 @@
     <section class="card portal-card"><div class="card-header portal-card-header"><h2>Before you request</h2></div><div class="card-body portal-card-body"><div class="portal-guidance"><h3>Prepare your requirements</h3><p>Choose the document you need and attach the required proof of payment.</p></div><div class="portal-guidance"><h3>Follow your progress</h3><p>Open a request to see registrar remarks and its recorded status history.</p></div><div class="portal-guidance"><h3>Wait for release confirmation</h3><p>Check your notifications for updates from the registrar.</p></div></div></section>
 </div>
 <p class="portal-note">Your totals include archived requests. Pending means awaiting verification; Ready / Done includes ready-for-release and completed requests.</p>
+@include('partials.request-feedback', ['feedbackRequest' => $feedbackRequest])
 @endsection

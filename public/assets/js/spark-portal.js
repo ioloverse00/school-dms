@@ -174,3 +174,20 @@
  form.addEventListener('submit', event => { validate(); if (button.disabled) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
  validate();
 })();
+
+// One overall review per completed request; dismissal only affects this browser session.
+(() => {
+ const dialog = document.querySelector('[data-request-feedback]');
+ if (!dialog || typeof dialog.showModal !== 'function') return;
+ const key = 'request-feedback-dismissed:' + dialog.dataset.requestFeedback;
+ const open = () => { if (!dialog.open) dialog.showModal(); };
+ document.querySelectorAll('[data-feedback-open]').forEach(button => button.addEventListener('click', open));
+ dialog.querySelector('[data-feedback-close]').addEventListener('click', () => dialog.close());
+ dialog.addEventListener('close', () => { try { sessionStorage.setItem(key, '1'); } catch (_) {} });
+ dialog.querySelector('form').addEventListener('submit', () => {
+  dialog.querySelector('[type="submit"]').disabled = true;
+ });
+ let dismissed = false;
+ try { dismissed = sessionStorage.getItem(key) === '1'; } catch (_) {}
+ if (!dismissed || dialog.dataset.feedbackErrors === '1') open();
+})();

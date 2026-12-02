@@ -21,7 +21,7 @@ class DocumentRequestController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        $statusOptions = $this->statusOptions();
+        $statusOptions = $this->statusOptions($showArchived);
 
         return view('registrar.requests.index', compact('requests', 'showArchived', 'status', 'statusOptions', 'search', 'documentTypeId', 'documentTypes'));
     }
@@ -76,14 +76,17 @@ class DocumentRequestController extends Controller
 
     private function validatedStatus(Request $request): ?string
     {
-        if ($request->boolean('archived')) return null;
         $status = $request->query('status');
 
-        return in_array($status, array_keys($this->statusOptions()), true) ? $status : null;
+        return in_array($status, array_keys($this->statusOptions($request->boolean('archived'))), true) ? $status : null;
     }
 
-    private function statusOptions(): array
+    private function statusOptions(bool $archived = false): array
     {
-        return ['pending_review' => 'Pending review'] + array_diff_key(\App\Support\RequestStatus::LABELS, ['completed' => true]);
+        if ($archived) {
+            return array_intersect_key(\App\Support\RequestStatus::LABELS, array_flip(['completed', 'rejected']));
+        }
+
+        return ['pending_review' => 'Pending review'] + array_diff_key(\App\Support\RequestStatus::LABELS, ['completed' => true, 'rejected' => true]);
     }
 }

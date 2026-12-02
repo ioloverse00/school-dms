@@ -1,4 +1,4 @@
 <?php
 
 // Staging deployment replaces this value with its unique release identifier.
-return ['version' => '20261120-1'];
+return ['version' => '20261202-client-feedback'];

@@ -389,3 +389,9 @@ body.portal-app :focus-visible, body.portal-auth :focus-visible { outline-color:
 .profile-live-error { font-size:11px; color:var(--bs-danger,#dc3545); margin:8px 0 0; }
 .profile-live-error:empty { display:none; }
 .profile-form-actions button:disabled { opacity:.5; cursor:not-allowed; }
+
+.request-feedback-dialog { width: min(520px, calc(100% - 32px)); max-height: 90vh; overflow: auto; }
+.request-feedback-stars { display: flex; gap: 1rem; margin: .75rem 0 1rem; }
+.request-feedback-stars label { display: flex; align-items: center; gap: .25rem; cursor: pointer; }
+.request-feedback-stars label:has(input:checked) { color: #956400; font-weight: 700; }
+.request-feedback-stars span[aria-hidden] { font-size: 1.5rem; }

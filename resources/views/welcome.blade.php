@@ -1,1 +1,1 @@
-<x-guest-layout><p class="text-secondary mb-4">Access your school document services through your assigned account.</p><a class="btn btn-primary w-100" href="{{ route('login') }}">Sign in to Registrar Portal</a></x-guest-layout>
+<x-guest-layout><p class="text-secondary mb-4">Access your school document services through your assigned account.</p><a class="btn btn-primary w-100" href="{{ route('login') }}">Sign in to School DMS</a></x-guest-layout>

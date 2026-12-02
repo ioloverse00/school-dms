@@ -11,10 +11,10 @@ class DocumentRequestListing
     {
         return DocumentRequest::with(['user', 'documentType'])
             ->when($documentTypeId, fn ($q) => $q->where('document_type_id', $documentTypeId))
-            ->when($archived, fn ($q) => $q->where(fn ($group) => $group->whereNotNull('archived_at')->orWhere('status', 'completed')))
-            ->when(! $archived, fn ($q) => $q->whereNull('archived_at')->where('status', '!=', 'completed'))
-            ->when(! $archived && $status === 'pending_review', fn ($q) => $q->whereIn('status', RequestStatus::PENDING))
-            ->when(! $archived && $status && $status !== 'pending_review', fn ($q) => $q->where('status', $status))
+            ->when($archived, fn ($q) => $q->where(fn ($group) => $group->whereNotNull('archived_at')->orWhereIn('status', ['completed', 'rejected'])))
+            ->when(! $archived, fn ($q) => $q->whereNull('archived_at')->whereNotIn('status', ['completed', 'rejected']))
+            ->when($status === 'pending_review', fn ($q) => $q->whereIn('status', RequestStatus::PENDING))
+            ->when($status && $status !== 'pending_review', fn ($q) => $q->where('status', $status))
             ->when($search !== '', fn ($q) => self::search($q, $search))
             ->orderByDesc('priority_score')->orderBy('created_at')->orderBy('id');
     }

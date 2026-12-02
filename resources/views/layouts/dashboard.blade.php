@@ -2,7 +2,7 @@
 <html :class="{ 'theme-dark': dark }" :data-bs-theme="dark ? 'dark' : 'light'" x-data="data()" lang="en">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', auth()->user()->hasRole('admin') ? 'Admin Portal' : (auth()->user()->hasRole('registrar') ? 'Registrar Portal' : 'Student Portal')) · School DMS</title>
+    <title>@include('partials.page-title') · School DMS</title>
     @include('partials.portal-styles')
     <script src="{{ asset('assets/js/init-alpine.js').'?v='.config('assets.version') }}"></script>
     <script src="{{ asset('assets/vendor/alpine/alpine.min.js') }}" defer></script>
@@ -31,7 +31,7 @@
     $searchStudents = request()->routeIs('admin.students.index', 'registrar.students.index');
     $searchTarget = $portalRole . ($searchStudents ? '.students.index' : '.requests.index');
     $searchTerm = is_string(request()->query('q')) ? request()->query('q') : '';
-    $searchFilters = $searchStudents ? ['student_type'] : (request()->routeIs('admin.requests.index', 'registrar.requests.index') ? ($archivedList ? ['archived', 'document_type_id'] : ['status', 'document_type_id']) : []);
+    $searchFilters = $searchStudents ? ['student_type'] : (request()->routeIs('admin.requests.index', 'registrar.requests.index') ? ($archivedList ? ['archived', 'status', 'document_type_id'] : ['status', 'document_type_id']) : []);
     if (request()->routeIs('student.requests.index')) {
         $searchFilters = ['status', 'document_type_id', 'urgency'];
     }

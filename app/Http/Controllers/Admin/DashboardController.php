@@ -24,7 +24,7 @@ class DashboardController extends Controller
         // Priority queue
         $recentRequests = DocumentRequest::with(['user', 'documentType'])
             ->whereNull('archived_at')
-            ->whereIn('status', \App\Support\RequestStatus::ACTIONABLE)
+            ->whereIn('status', ['pending_verification', 'processing'])
             ->orderByDesc('priority_score')->orderBy('created_at')->orderBy('id')
             ->take(5)
             ->get();

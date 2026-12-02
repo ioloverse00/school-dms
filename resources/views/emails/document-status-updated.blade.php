@@ -52,6 +52,8 @@
             <p style="color: #059669; font-weight: bold;">
                 Your document is ready! Please visit the Registrar's Office to claim it.
             </p>
+            @elseif($documentRequest->status == 'completed')
+            <p>Your document has been received. You can now rate your overall experience with the registrar and School DMS.</p>
             @elseif($documentRequest->status == 'rejected')
             <p style="color: #dc2626;">
                 Your request has been rejected. Please contact the Registrar's Office for more information.
@@ -60,6 +62,7 @@
             <p>We will notify you again when there are further updates to your request.</p>
             @endif
 
+            <p><a href="{{ route('student.requests.show', $documentRequest->id) }}">View your request</a> (sign in required)</p>
             <p>Thank you,<br><strong>School DMS Team</strong></p>
         </div>
         <div class="footer">
