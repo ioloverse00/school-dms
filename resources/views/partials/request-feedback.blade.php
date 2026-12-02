@@ -8,7 +8,7 @@
         @csrf
         <div class="modal-header"><h2 id="request-feedback-title" class="modal-title">How was your experience?</h2></div>
         <div class="modal-body">
-            <p class="request-feedback-description">Rate your overall experience with the registrar and School DMS for your latest request<br>{{ $feedbackRequest->request_id }}.</p>
+            <p class="request-feedback-description">Rate your overall experience with the registrar and School DMS for your latest request<br><span class="request-feedback-request-id">{{ $feedbackRequest->request_id }}.</span></p>
             <fieldset>
                 <legend class="text-sm">Overall rating (required)</legend>
                 <div class="request-feedback-stars">

@@ -391,8 +391,9 @@ body.portal-app :focus-visible, body.portal-auth :focus-visible { outline-color:
 .profile-form-actions button:disabled { opacity:.5; cursor:not-allowed; }
 
 .request-feedback-dialog { width: min(520px, calc(100% - 32px)); max-height: 90vh; overflow: auto; }
-.request-feedback-description { font-size: 12px; font-style: italic; color: #8b929f; line-height: 1.65; overflow-wrap: anywhere; margin-bottom: 20px; }
-.request-feedback-stars { display: flex; gap: 8px; margin: 12px 0 24px; }
+.request-feedback-description { font-size: 12px; font-style: normal; color: #000; line-height: 1.65; overflow-wrap: anywhere; margin-bottom: 20px; }
+.request-feedback-request-id { color: #8b929f; font-style: italic; }
+.request-feedback-stars { display: flex; justify-content: center; gap: 8px; margin: 12px 0 24px; }
 .request-feedback-star { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: var(--portal-primary, #293681); border-radius: 8px; }
 .request-feedback-star input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .request-feedback-star svg { width: 34px; height: 34px; fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
