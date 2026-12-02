@@ -391,7 +391,14 @@ body.portal-app :focus-visible, body.portal-auth :focus-visible { outline-color:
 .profile-form-actions button:disabled { opacity:.5; cursor:not-allowed; }
 
 .request-feedback-dialog { width: min(520px, calc(100% - 32px)); max-height: 90vh; overflow: auto; }
-.request-feedback-stars { display: flex; gap: 1rem; margin: .75rem 0 1rem; }
-.request-feedback-stars label { display: flex; align-items: center; gap: .25rem; cursor: pointer; }
-.request-feedback-stars label:has(input:checked) { color: #956400; font-weight: 700; }
-.request-feedback-stars span[aria-hidden] { font-size: 1.5rem; }
+.request-feedback-description { font-size: 12px; font-style: italic; color: #8b929f; line-height: 1.65; overflow-wrap: anywhere; margin-bottom: 20px; }
+.request-feedback-stars { display: flex; gap: 8px; margin: 12px 0 24px; }
+.request-feedback-star { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: var(--portal-primary, #293681); border-radius: 8px; }
+.request-feedback-star input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.request-feedback-star svg { width: 34px; height: 34px; fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.request-feedback-star:has(input:checked) svg,
+.request-feedback-star:has(~ .request-feedback-star input:checked) svg { fill: currentColor; }
+.request-feedback-star:has(input:focus-visible) { outline: 2px solid var(--portal-primary, #293681); outline-offset: 3px; }
+.request-feedback-dialog textarea { resize: none; }
+.request-feedback-dialog .modal-footer { display: flex; justify-content: flex-end; gap: 12px; }
+.request-feedback-dialog .modal-footer .btn { margin: 0; border-radius: 10px; }

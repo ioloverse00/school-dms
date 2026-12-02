@@ -25,11 +25,10 @@ class DashboardController extends Controller
                             ->take(5)
                             ->get();
 
-        $feedbackRequest = $user->documentRequests()->with('documentType')->where('status', 'completed')->whereDoesntHave('feedback')->latest('updated_at')->latest('id')->first();
 
         return view('student.dashboard', compact(
             'totalRequests', 'pendingRequests', 'processingRequests',
-            'readyRequests', 'recentRequests', 'feedbackRequest'
+            'readyRequests', 'recentRequests'
         ));
     }
 }

@@ -31,7 +31,8 @@ class RequestFeedbackTest extends TestCase
     public function test_student_can_review_completed_request_only_once(): void
     {
         $request = $this->requestForStudent();
-        $this->get(route('student.dashboard'))->assertOk()->assertSee('data-request-feedback="'.$request->id.'"', false);
+        $this->get(route('student.dashboard'))->assertOk()->assertDontSee('data-request-feedback=', false);
+        $this->get(route('student.requests.show', $request))->assertOk()->assertSee('data-request-feedback="'.$request->id.'"', false);
         $this->post(route('student.requests.feedback', $request), ['rating' => 5, 'comment' => '<script>unsafe</script>'])->assertRedirect(route('student.requests.show', $request));
         $this->post(route('student.requests.feedback', $request), ['rating' => 1])->assertRedirect();
         $this->assertDatabaseCount('document_request_feedback', 1);

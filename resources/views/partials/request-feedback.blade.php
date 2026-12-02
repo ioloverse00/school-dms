@@ -8,12 +8,15 @@
         @csrf
         <div class="modal-header"><h2 id="request-feedback-title" class="modal-title">How was your experience?</h2></div>
         <div class="modal-body">
-            <p>Rate your overall experience with the registrar and School DMS for request {{ $feedbackRequest->request_id }}.</p>
+            <p class="request-feedback-description">Rate your overall experience with the registrar and School DMS for your latest request<br>{{ $feedbackRequest->request_id }}.</p>
             <fieldset>
                 <legend class="text-sm">Overall rating (required)</legend>
                 <div class="request-feedback-stars">
                     @foreach(range(1, 5) as $rating)
-                    <label><input type="radio" name="rating" value="{{ $rating }}" @checked((int) old('rating') === $rating) required><span aria-hidden="true">★</span><span class="text-sm">{{ $rating }}</span><span class="sr-only"> out of 5 stars</span></label>
+                    <label class="request-feedback-star">
+                        <input type="radio" name="rating" value="{{ $rating }}" aria-label="{{ $rating }} out of 5 stars" @checked((int) old('rating') === $rating) required>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.38 1.06 6.19L12 17.19l-5.56 2.92 1.06-6.19L3 9.54l6.22-.91Z"/></svg>
+                    </label>
                     @endforeach
                 </div>
             </fieldset>
